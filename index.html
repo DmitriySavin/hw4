@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Катастрофа у Чорнобилі</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        body {
+            background: #050505;
+            color: #f5f5f5;
+            overflow-x: hidden;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 80px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            filter: grayscale(100%) brightness(0.25);
+            transform: scale(1.05);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to right, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4));
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 750px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 92px;
+            line-height: 0.95;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            letter-spacing: -3px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.8;
+            max-width: 550px;
+        }
+
+        .warning {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 10px 18px;
+            border: 1px solid #eab308;
+            color: #eab308;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        /* SECTIONS */
+        .section {
+            padding: 110px 8%;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 56px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 120px;
+            height: 3px;
+            background: #eab308;
+            position: absolute;
+            left: 0;
+            bottom: -15px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 35px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #eab308;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: 0.4s;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: #151515;
+        }
+
+        .card h3 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: #333;
+        }
+
+        .event {
+            margin-left: 70px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .event::before {
+            content: '';
+            width: 18px;
+            height: 18px;
+            background: #eab308;
+            border-radius: 50%;
+            position: absolute;
+            left: -59px;
+            top: 7px;
+        }
+
+        .event h4 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        /* QUOTE */
+        .quote {
+            padding: 120px 10%;
+            text-align: center;
+            background: #0b0b0b;
+        }
+
+        .quote p {
+            font-size: 34px;
+            line-height: 1.5;
+            opacity: 0.85;
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 35px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            opacity: 0.6;
+        }
+
+        /* MOBILE */
+        @media(max-width:900px) {
+
+            .hero {
+                padding: 40px;
+            }
+
+            .hero h1 {
+                font-size: 56px;
+            }
+
+            .section-title {
+                font-size: 42px;
+            }
+
+            .quote p {
+                font-size: 24px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Катастрофа у Чорнобилі</h1>
+
+            <p>
+                26 квітня 1986 року сталася одна з наймасштабніших техногенних катастроф в історії людства — аварія на
+                Чорнобильській АЕС.
+            </p>
+
+            <div class="warning">
+                26 КВІТНЯ 1986
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Основна інформація</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Аварія</h3>
+                <p>
+                    Вибух на четвертому енергоблоці Чорнобильської атомної електростанції призвів до масштабного
+                    радіаційного забруднення.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Евакуація</h3>
+                <p>
+                    Тисячі людей були змушені залишити свої домівки, зокрема мешканці міста Прип’ять.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Наслідки</h3>
+                <p>
+                    Радіація поширилася далеко за межі України та вплинула на багато країн Європи.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Хронологія подій</h2>
+
+        <div class="timeline">
+
+            <div class="event">
+                <h4>25 квітня 1986</h4>
+                <p>
+                    На станції розпочали підготовку до проведення технічного експерименту.
+                </p>
+            </div>
+
+            <div class="event">
+                <h4>26 квітня 1986</h4>
+                <p>
+                    Уночі стався вибух реактора та масштабна пожежа.
+                </p>
+            </div>
+
+            <div class="event">
+                <h4>Після аварії</h4>
+                <p>
+                    Розпочалася ліквідація наслідків катастрофи та евакуація населення.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="quote">
+        <p>
+            “Чорнобиль став нагадуванням про відповідальність людства перед майбутнім.”
+        </p>
+    </div>
+
+    <section class="section">
+        <h2 class="section-title">Пам’ять</h2>
+
+        <div class="grid">
+
+            <div class="card">
+                <h3>Ліквідатори</h3>
+                <p>
+                    Тисячі людей брали участь у ліквідації наслідків аварії, ризикуючи власним життям.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Зона відчуження</h3>
+                <p>
+                    Територія навколо станції стала символом трагедії та небезпеки радіації.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Історична пам’ять</h3>
+                <p>
+                    Події Чорнобиля залишаються важливою частиною світової історії та науки.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        Чорнобиль — пам’ять, яка не зникає.
+    </footer>
+
+</body>
+
+</html>
